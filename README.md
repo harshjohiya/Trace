@@ -62,6 +62,19 @@ sequenceDiagram
 - A valid Groq API Key
 - A valid Hugging Face Token (if diarization is enabled)
 
+## Upload recovery regression
+
+From a clean checkout with Node.js 24, run:
+
+```sh
+cd frontend
+npm ci
+npx playwright install chromium
+npm run test:upload
+```
+
+The browser test starts Vite on loopback port 18173. It supplies synthetic sign-in and failed-job responses through Playwright, so it needs no backend, external authentication fixture, provider credentials or deployed service. It checks the failure message and the **Try again** action in the real frontend.
+
 ## Environment Configuration
 
 Create a `.env` file in the `backend` directory based on the following variables:
