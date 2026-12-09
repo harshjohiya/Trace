@@ -75,7 +75,7 @@ export function UploadCard({ onDone }: { onDone?: () => void }) {
   };
 
   // Processing view
-  if (job && job.status !== "complete") {
+  if (job && job.status !== "complete" && job.status !== "failed") {
     const activeIdx = Math.min(STEPS.length - 1, Math.floor((job.progress / 100) * STEPS.length));
     return (
       <div
@@ -168,7 +168,9 @@ export function UploadCard({ onDone }: { onDone?: () => void }) {
     return (
       <div className="bg-white rounded-xl border p-8 text-center" style={{ borderColor: "var(--red-mid)" }}>
         <div className="text-[18px] font-semibold" style={{ color: "var(--red)" }}>Processing failed</div>
-        <p className="text-[13px] mt-2" style={{ color: "var(--ink-2)" }}>{job.error || "Something went wrong."}</p>
+        <p className="text-[13px] mt-2" style={{ color: "var(--ink-2)" }}>
+          Trace could not process this recording. Check that the file plays, then try uploading it again.
+        </p>
         <button onClick={reset} className="mt-4 inline-flex h-10 items-center px-5 rounded-md text-white text-[14px] font-semibold" style={{ background: "var(--accent)" }}>
           Try again
         </button>
